@@ -1,0 +1,88 @@
+{
+  "accounts": {
+    "Andi": "GCDONSPSPCKBZQBOCV64YRNJS7MA4JTLIZTLBVKZ77V4RTG5BLWPZ7PR",
+    "Budi": "GDS5LSVWHTZKEJCUI5YZDZGALKA5DVVFO4DMX3BQYLZQOLIS765C6Q3N",
+    "Citra": "GBDEQBKG6HLGI3DDFHQV4W4AMKC44A6C3XXTEZNXR6T42QMILJNKRTLR",
+    "Dewi": "GDQS4ACNG5HVHXRLZ2PMEDMKMH6Y3DHUQLRAJ5KLNOYCYLPBDAPB7YRT",
+    "Eko": "GANTNM7RHCYJ6R44GJNRMFX2XUQ337A243WYMFSTGC5BMG3ZX5IHMSR7",
+    "escrow": "GBGGIUPY3PBAT3INFIHFCIJLBDEWLJA6ZRHQXXNDYUXHCUWOV7GEN3FN"
+  },
+  "circle": "ArisanRT05",
+  "network": "stellar-testnet",
+  "note": "12/12 tx terkirim 27 Dec 2026, terverifikasi ulang Horizon testnet successful:true dengan memo cocok (cek 27 Dec malam).",
+  "ranAt": "2026-12-27",
+  "transactions": [
+    {
+      "memo": "ArisanRT05:R1:Andi",
+      "hash": "f9485c43c27b2ce9d85453e259fd057982d9e9d8df93b11f67e96f9b1c9560cc",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f9485c43c27b2ce9d85453e259fd057982d9e9d8df93b11f67e96f9b1c9560cc",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R1:Budi",
+      "hash": "f252c1808239f77fb8b674e436eb23c01cd846fa4a757d0721462523ed2248e0",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/f252c1808239f77fb8b674e436eb23c01cd846fa4a757d0721462523ed2248e0",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R1:Citra",
+      "hash": "87004fc754b65d7516432afb7c0a58b038c546cf05b21c57e8819f69bcbf20b4",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/87004fc754b65d7516432afb7c0a58b038c546cf05b21c57e8819f69bcbf20b4",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R1:Dewi",
+      "hash": "68b1f4d834bed56a21f9e629e624728a55c979d8872463b33c590deb9aeef7e0",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/68b1f4d834bed56a21f9e629e624728a55c979d8872463b33c590deb9aeef7e0",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R1:Eko",
+      "hash": "c3b51de2d81456db55229dcc43fab750502e50de7c15b617f195ad48013f8637",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/c3b51de2d81456db55229dcc43fab750502e50de7c15b617f195ad48013f8637",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R1:POT:Andi",
+      "hash": "090e8f1c247d10eee6ed92b66b8f21e9c7224f4a586a333ccb82fba475f53b7a",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/090e8f1c247d10eee6ed92b66b8f21e9c7224f4a586a333ccb82fba475f53b7a",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R2:Andi",
+      "hash": "9ae5cecff21f4678f561e9849dd0e74e3a7986ac76bb1c5bd4208ea48850776e",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/9ae5cecff21f4678f561e9849dd0e74e3a7986ac76bb1c5bd4208ea48850776e",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R2:Budi",
+      "hash": "b7dec75b54120fed7438a373dd71c6af8d2d4042c4a0e424d958825e45c296c9",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b7dec75b54120fed7438a373dd71c6af8d2d4042c4a0e424d958825e45c296c9",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R2:Citra",
+      "hash": "676b14ba8ae3d4bf2bef1a648dc121d89a61edec125db866aabd6a76914f3f83",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/676b14ba8ae3d4bf2bef1a648dc121d89a61edec125db866aabd6a76914f3f83",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R2:Dewi",
+      "hash": "abb5c5444d96b0d25d7f5069eb618e3461b03c7288f3b845c1d6ea2518343aa7",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/abb5c5444d96b0d25d7f5069eb618e3461b03c7288f3b845c1d6ea2518343aa7",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R2:Eko",
+      "hash": "44bfedc73296ffab80ca94d42e88a1d3085e5fba8f6285e90f23d986edfd8c60",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/44bfedc73296ffab80ca94d42e88a1d3085e5fba8f6285e90f23d986edfd8c60",
+      "successful": true
+    },
+    {
+      "memo": "ArisanRT05:R2:POT:Budi",
+      "hash": "b2cda0c005c23727c57d0ffd69ac567a991ca230794f970d2fa6df63f2463024",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/b2cda0c005c23727c57d0ffd69ac567a991ca230794f970d2fa6df63f2463024",
+      "successful": true
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArisanChain — Dashboard (Stellar Testnet)</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--line:#334155;--text:#e2e8f0;--muted:#94a3b8;--ok:#22c55e;--warn:#f59e0b;--accent:#38bdf8}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+  header{padding:28px 20px 8px;max-width:1080px;margin:auto}
+  h1{margin:0 0 6px;font-size:32px} .sub{color:var(--muted);max-width:760px;line-height:1.5}
+  .badge{display:inline-block;padding:3px 10px;border:1px solid var(--warn);color:var(--warn);border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.04em}
+  main{max-width:1080px;margin:auto;padding:16px 20px 40px;display:grid;gap:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .k{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+  .v{font-size:28px;font-weight:800;margin-top:4px} .s{color:var(--muted);font-size:13px;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:14px} th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+  .paid{color:var(--ok);font-weight:700}.late{color:var(--warn);font-weight:700}.next{color:var(--accent);font-weight:700}
+  a{color:var(--accent);word-break:break-all} code{font-size:12px;color:#cbd5e1}
+  button{background:var(--accent);color:#082f49;border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}
+  button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .note{border-left:4px solid var(--warn);padding:10px 14px;background:#292524;border-radius:8px;line-height:1.55}
+  @media(max-width:640px){h1{font-size:25px} .v{font-size:23px} table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">STELLAR TESTNET — BUKAN UANG ASLI</span>
+  <h1>ArisanChain</h1>
+  <p class="sub">Arisan transparan di Stellar: 5 anggota setor 10 XLM testnet per ronde, pot 50 XLM dibayar bergiliran. Setiap setor &amp; payout adalah transaksi publik dengan memo lingkaran/ronde/anggota — bukan catatan di buku satu pengurus.</p>
+</header>
+<main>
+  <section class="grid" aria-label="Ringkasan lingkaran">
+    <div class="card"><div class="k">Lingkaran</div><div class="v">Arisan RT05</div><div class="s">5 anggota · Andi, Budi, Citra, Dewi, Eko</div></div>
+    <div class="card"><div class="k">Ronde berjalan (simulasi lokal)</div><div class="v" id="round">1 / 5</div><div class="s">Penerima pot: <span class="next" id="recipient">Andi</span></div></div>
+    <div class="card"><div class="k">Setoran / anggota / ronde</div><div class="v">10 XLM</div><div class="s">Testnet, dari Friendbot</div></div>
+    <div class="card"><div class="k">Pot per ronde</div><div class="v">50 XLM</div><div class="s">5 × 10 XLM, tanpa potongan</div></div>
+  </section>
+
+  <section class="card">
+    <h2>Status anggota — ronde ini</h2>
+    <p class="s">Simulasi lokal dari state machine yang sama dengan <code>src/arisan.js</code> (9/9 unit test). Klik “Setor” untuk menandai anggota membayar; yang belum setor ditandai <span class="late">BELUM / TELAT</span>. Payout hanya bisa jalan kalau semua sudah setor — sama seperti aturan di kode.</p>
+    <table><thead><tr><th>Anggota</th><th>Giliran pot</th><th>Status ronde ini</th><th>Aksi</th></tr></thead><tbody id="members"></tbody></table>
+    <div class="row" style="margin-top:14px">
+      <button id="payoutBtn" disabled>Bayar pot 50 XLM ke penerima</button>
+      <button class="secondary" id="resetBtn">Ulang simulasi</button>
+      <span class="s" id="msg"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Rotasi payout</h2>
+    <table><thead><tr><th>Ronde</th><th>Penerima pot</th><th>Status</th></tr></thead><tbody id="rotation"></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>Bukti on-chain (testnet)</h2>
+    <div id="proof"><p class="s">Memuat <code>proof.json</code>…</p></div>
+  </section>
+
+  <section class="note">
+    <strong>Jujur soal batasnya:</strong> ini Stellar <strong>testnet</strong> (XLM mainan Friendbot, tanpa nilai). Belum ada smart contract Soroban — escrow masih akun Stellar klasik yang dioperasikan skrip demo, jadi penegakan payout belum trustless; yang sudah publik &amp; tidak bisa dipalsukan adalah catatan setor/payout-nya. Langkah berikutnya: kontrak Soroban yang menahan pot dan hanya melepas ke penerima giliran setelah semua setor masuk.
+  </section>
+</main>
+<script>
+const MEMBERS=['Andi','Budi','Citra','Dewi','Eko'];
+let round=1, paid=new Set(), payouts=[];
+const $=id=>document.getElementById(id);
+function render(){
+  $('round').textContent = round>5 ? 'Selesai' : round+' / 5';
+  $('recipient').textContent = round>5 ? '—' : MEMBERS[round-1];
+  $('members').innerHTML = MEMBERS.map((m,i)=>{
+    const isPaid=paid.has(m);
+    return `<tr><td><strong>${m}</strong></td><td>Ronde ${i+1}${i+1===round?' <span class="next">(sekarang)</span>':''}</td>`+
+      `<td class="${isPaid?'paid':'late'}">${isPaid?'✓ SUDAH SETOR 10 XLM':'● BELUM / TELAT'}</td>`+
+      `<td>${isPaid||round>5?'':`<button data-pay="${m}">Setor</button>`}</td></tr>`;
+  }).join('');
+  document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{paid.add(b.dataset.pay);$('msg').textContent=b.dataset.pay+' setor 10 XLM (simulasi lokal).';render();});
+  $('rotation').innerHTML = MEMBERS.map((m,i)=>{
+    const done=payouts.find(p=>p.round===i+1);
+    return `<tr><td>${i+1}</td><td>${m}</td><td>${done?'<span class="paid">✓ Pot 50 XLM dibayar</span>':(i+1===round?'<span class="next">Menunggu semua setor</span>':'<span class="s">Belum</span>')}</td></tr>`;
+  }).join('');
+  const complete=MEMBERS.every(m=>paid.has(m));
+  $('payoutBtn').disabled=!complete||round>5;
+  $('payoutBtn').textContent=round>5?'Lingkaran selesai — semua sudah dapat pot':`Bayar pot 50 XLM ke ${MEMBERS[round-1]}`;
+}
+$('payoutBtn').onclick=()=>{
+  if(!MEMBERS.every(m=>paid.has(m))){$('msg').textContent='Ditolak: masih ada yang belum setor.';return;}
+  payouts.push({round,recipient:MEMBERS[round-1],amount:50});
+  $('msg').textContent=`Pot ronde ${round} dibayar ke ${MEMBERS[round-1]} (simulasi lokal).`;
+  round++; paid=new Set(); render();
+};
+$('resetBtn').onclick=()=>{round=1;paid=new Set();payouts=[];$('msg').textContent='';render();};
+render();
+
+fetch('proof.json').then(r=>r.json()).then(p=>{
+  if(!p.transactions || p.transactions.length===0){
+    $('proof').innerHTML=`<p class="late">Belum ada transaksi terkirim.</p><p class="s">${p.note||''}</p>`+
+      (p.accounts?`<table><thead><tr><th>Akun testnet</th><th>Public key</th></tr></thead><tbody>${
+        Object.entries(p.accounts).map(([k,v])=>`<tr><td>${k}</td><td><a href="https://stellar.expert/explorer/testnet/account/${v}" target="_blank" rel="noopener"><code>${v}</code></a></td></tr>`).join('')
+      }</tbody></table>`:'');
+    return;
+  }
+  $('proof').innerHTML=`<p><strong>${p.transactions.length} transaksi</strong> · ${p.circle} · ${p.ranAt||''}</p>`+
+    `<table><thead><tr><th>Ronde</th><th>Jenis</th><th>Dari → Ke</th><th>Jumlah</th><th>Memo</th><th>Tx</th></tr></thead><tbody>${
+      p.transactions.map(t=>`<tr><td>${t.round}</td><td>${t.kind}</td><td>${t.from} → ${t.to}</td><td>${t.amount} XLM</td><td><code>${t.memo}</code></td><td><a href="https://stellar.expert/explorer/testnet/tx/${t.hash}" target="_blank" rel="noopener"><code>${t.hash.slice(0,12)}…</code></a></td></tr>`).join('')
+    }</tbody></table>`;
+}).catch(()=>{$('proof').innerHTML='<p class="s">proof.json belum ada — jalankan <code>npm run demo</code> dulu.</p>';});
+</script>
+</body>
+</html>

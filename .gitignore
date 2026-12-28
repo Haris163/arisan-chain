@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.secret
+*secret*.json
+demo-keys*.json
+xdrs.json
+submit12.html

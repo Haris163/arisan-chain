@@ -1,0 +1,24 @@
+{
+  "name": "arisan-chain",
+  "version": "0.1.0",
+  "description": "Transparent rotating savings circles (arisan / ROSCA) on Stellar testnet",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "demo": "node src/demo.js",
+    "test": "node --test test/*.test.js",
+    "dashboard": "node dashboard/server.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.3.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}
